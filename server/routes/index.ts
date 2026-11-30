@@ -14,7 +14,8 @@ import { registerTurnstileRoutes } from "./turnstile";
 import { registerGatewayApiRoutes } from "./gateway-api";
 import { registerMerchantAdminRoutes } from "./merchant-admin-api";
 
-// 集中注册所�?`/api/*` 路由，避免入口文件散落多�?register 调用�?export function registerApiRoutes(app: Hono) {
+// 集中注册所有 `/api/*` 路由，避免入口文件散落多个 register 调用。
+export function registerApiRoutes(app: Hono) {
   registerHealthRoutes(app);
   registerBepusdtRoutes(app);
   registerEpayRoutes(app);
@@ -30,5 +31,4 @@ import { registerMerchantAdminRoutes } from "./merchant-admin-api";
   registerGatewayApiRoutes(app);
   registerMerchantAdminRoutes(app);
 }
-
 
