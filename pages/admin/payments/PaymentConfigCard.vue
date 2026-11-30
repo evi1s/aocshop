@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="card bg-base-100 shadow-sm">
     <div class="card-body space-y-4">
       <div class="flex items-center justify-between gap-4 max-md:flex-col max-md:items-start">
