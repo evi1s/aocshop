@@ -28,6 +28,9 @@
         HashPay
         <span v-if="localConfigs.HASHPAY?.isEnabled" class="ml-1.5 inline-block w-2 h-2 rounded-full bg-success"></span>
       </a>
+      <a role="tab" class="tab" :class="{ 'tab-active': activeTab === 'MOTIONPAY' }" @click="activeTab = 'MOTIONPAY'">
+        MotionPay
+      </a>
     </div>
     <PaymentConfigCard v-if="activeTab === 'BEPUSDT'" provider="BEPUSDT" title="Usdt/Usdc(数字货币)" :initial-value="localConfigs.BEPUSDT" @saved="localConfigs.BEPUSDT = $event" />
     <PaymentConfigCard v-if="activeTab === 'EPAY'" provider="EPAY" title="易支付(聚合支付)" :initial-value="localConfigs.EPAY" @saved="localConfigs.EPAY = $event" />
@@ -35,6 +38,7 @@
     <PaymentConfigCard v-if="activeTab === 'ALIPAY_FACE'" provider="ALIPAY_FACE" title="支付宝当面付" :initial-value="localConfigs.ALIPAY_FACE" @saved="localConfigs.ALIPAY_FACE = $event" />
     <PaymentConfigCard v-if="activeTab === 'STRIPE'" provider="STRIPE" title="Stripe(信用卡)" :initial-value="localConfigs.STRIPE" @saved="localConfigs.STRIPE = $event" />
     <PaymentConfigCard v-if="activeTab === 'HASHPAY'" provider="HASHPAY" title="HashPay(加密货币)" :initial-value="localConfigs.HASHPAY" @saved="localConfigs.HASHPAY = $event" />
+    <PaymentConfigCard v-if="activeTab === 'MOTIONPAY'" provider="MOTIONPAY" title="MotionPay(聚合支付)" :initial-value="localConfigs.MOTIONPAY" @saved="localConfigs.MOTIONPAY = $event" />
   </section>
 </template>
 
