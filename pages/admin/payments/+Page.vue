@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="space-y-6">
     <div class="alert alert-info">
       <span class="text-white">启用支付前，请先前往"站点设置"配置网站地址，否则无法获取支付结果。</span>
