@@ -1,11 +1,11 @@
 /**
  * 商户管理后台API
- * 仅供管理员使用
+ * 仅供管理员使�?
  */
 
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import { createHash, randomBytes } from 'crypto'
+import { createHash, randomBytes } from 'node:crypto'
 
 interface Env {
   DB: any
@@ -14,12 +14,12 @@ interface Env {
 export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
   
   /**
-   * 获取所有商户列表
+   * 获取所有商户列�?
    * GET /api/admin/merchants
    */
   app.get('/api/admin/merchants', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验证
+      // TODO: 添加管理员权限验�?
       
       const merchants = await c.env.DB.merchant.findMany({
         include: {
@@ -39,12 +39,12 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
   })
   
   /**
-   * 创建新商户
+   * 创建新商�?
    * POST /api/admin/merchants
    */
   app.post('/api/admin/merchants', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验证
+      // TODO: 添加管理员权限验�?
       
       const { name, notifyUrl } = await c.req.json()
       
@@ -75,12 +75,12 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
   })
   
   /**
-   * 更新商户状态
+   * 更新商户状�?
    * PATCH /api/admin/merchants/:id
    */
   app.patch('/api/admin/merchants/:id', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验证
+      // TODO: 添加管理员权限验�?
       
       const id = c.req.param('id')
       const { status, name, notifyUrl } = await c.req.json()
@@ -109,7 +109,7 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
    */
   app.delete('/api/admin/merchants/:id', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验证
+      // TODO: 添加管理员权限验�?
       
       const id = c.req.param('id')
       
@@ -145,7 +145,7 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
    */
   app.get('/api/admin/merchants/:id/orders', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验证
+      // TODO: 添加管理员权限验�?
       
       const id = c.req.param('id')
       const page = parseInt(c.req.query('page') || '1')
@@ -184,7 +184,7 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
    */
   app.get('/api/admin/merchants/:id/stats', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验证
+      // TODO: 添加管理员权限验�?
       
       const id = c.req.param('id')
       
