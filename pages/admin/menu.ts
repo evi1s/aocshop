@@ -37,6 +37,7 @@ export const menuGroups: MenuGroup[] = [
     name: "系统配置",
     items: [
       { name: "支付配置", href: "/admin/payments" },
+      { name: "外部商户管理", href: "/admin/merchants" },
       { name: "邮件管理", href: "/admin/email" },
       { name: "站点设置", href: "/admin/settings" },
       { name: "安全设置", href: "/admin/security" },
