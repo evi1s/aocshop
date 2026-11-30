@@ -15,6 +15,7 @@ import { createAlipayAdapter, queryAlipayTrade } from "./alipay";
 import { createAlipayFaceAdapter } from "./alipay-face";
 import { createStripeAdapter } from "./stripe";
 import { createHashpayAdapter } from "./hashpay";
+import { createMotionPayAdapter } from "./motionpay";
 import { deliverOrder } from "../delivery/service";
 import { findOrderRecord, updateOrderPayment } from "../order/repository";
 import { DEFAULT_EPAY_CHANNELS, normalizeEpayChannels, resolveEpayChannel } from "./epay-channels";
@@ -43,7 +44,7 @@ const defaultPaymentConfigs: Record<PaymentProvider, PaymentConfigValue> = {
   },
   ALIPAY: {
     provider: "ALIPAY",
-    name: "支付宝",
+    name: "支付�?,
     isEnabled: false,
     baseUrl: "https://openapi.alipay.com",
     alipayAppId: "",
@@ -218,6 +219,9 @@ function createProviderAdapter(config: PaymentConfigValue) {
   if (config.provider === "HASHPAY") {
     return createHashpayAdapter(config);
   }
+  if (config.provider === "MOTIONPAY") {
+    return createMotionPayAdapter(config);
+  }
   return createEpayAdapter(config);
 }
 
@@ -255,11 +259,11 @@ export async function createPaymentForOrder(orderNo: string, prisma?: PrismaClie
   });
 
   if (!order) {
-    throw notFoundError("订单不存在", "ORDER_NOT_FOUND");
+    throw notFoundError("订单不存�?, "ORDER_NOT_FOUND");
   }
 
   if (order.paymentStatus === "PAID") {
-    throw conflictError("订单已支付", "ORDER_ALREADY_PAID");
+    throw conflictError("订单已支�?, "ORDER_ALREADY_PAID");
   }
 
   const configs = await getPaymentConfigs(client);
@@ -277,7 +281,7 @@ export async function createPaymentForOrder(orderNo: string, prisma?: PrismaClie
     ? resolveEpayChannel(config.epayChannels, order.paymentChannel)
     : order.paymentChannel ?? undefined;
   if (order.paymentProvider === "EPAY" && !paymentChannel) {
-    throw conflictError("所选易支付渠道当前未启用", "EPAY_CHANNEL_DISABLED");
+    throw conflictError("所选易支付渠道当前未启�?, "EPAY_CHANNEL_DISABLED");
   }
 
   const adapter = createProviderAdapter(config);
@@ -415,7 +419,7 @@ function writePaymentNotifyDiagnostic(input: {
 export async function queryAlipayPayment(orderNo: string, prisma?: PrismaClient) {
   const client = prisma ?? getPaymentContext().prisma;
   const order = await findOrderRecord(client, orderNo);
-  if (!order) throw notFoundError("订单不存在", "ORDER_NOT_FOUND");
+  if (!order) throw notFoundError("订单不存�?, "ORDER_NOT_FOUND");
   if (order.paymentStatus === "PAID") return { alreadyPaid: true };
 
   const provider = order.paymentProvider === "ALIPAY_FACE" ? "ALIPAY_FACE" : "ALIPAY";
@@ -654,18 +658,14 @@ export async function handlePaymentNotify(
     });
 
     if (!updated) {
-      // 已经被并发回调处理过了
-      return {
+      // 已经被并发回调处理过�?      return {
         ok: true,
         status: "PAID",
         message: "already paid",
       };
     }
 
-    // 先记录首次成功回调，再执行发货，避免并发下后到的回调先写出
-    // `already paid`，而首个成功回调的 `ok` 反而更晚落库。
-    // 如果订单之前被 auto-close 关闭过（status=CLOSED），在日志中标注重开。
-    const reopenNote = order.status === "CLOSED" ? " (reopened from CLOSED)" : "";
+    // 先记录首次成功回调，再执行发货，避免并发下后到的回调先写�?    // `already paid`，而首个成功回调的 `ok` 反而更晚落库�?    // 如果订单之前�?auto-close 关闭过（status=CLOSED），在日志中标注重开�?    const reopenNote = order.status === "CLOSED" ? " (reopened from CLOSED)" : "";
     await createNotifyLog(prisma, {
       orderId: order.id,
       provider,
@@ -763,3 +763,4 @@ export async function handlePaymentNotify(
     message: "ok",
   };
 }
+

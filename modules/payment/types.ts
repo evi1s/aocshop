@@ -1,6 +1,6 @@
 import type { EpayChannel } from "./epay-channels";
 
-export type PaymentProvider = "BEPUSDT" | "EPAY" | "ALIPAY" | "ALIPAY_FACE" | "STRIPE" | "FREE_PAY" | "HASHPAY";
+export type PaymentProvider = "BEPUSDT" | "EPAY" | "ALIPAY" | "ALIPAY_FACE" | "STRIPE" | "FREE_PAY" | "HASHPAY" | "MOTIONPAY";
 
 export interface PaymentMethodItem {
   provider: PaymentProvider;
@@ -32,3 +32,4 @@ export interface PaymentConfigValue {
   hashpayPrivateKey?: string;
   hashpayCurrency?: string;
 }
+
