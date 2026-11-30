@@ -452,7 +452,7 @@ model PaymentToken {
   id              String   @id @default(cuid())
   token           String   @unique
   gatewayOrderNo  String
-  paymentUrl      String   @db.Text
+  paymentUrl      String
   expireAt        DateTime
   used            Boolean  @default(false)
   createdAt       DateTime @default(now())
