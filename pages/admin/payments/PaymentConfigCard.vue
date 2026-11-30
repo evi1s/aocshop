@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="card bg-base-100 shadow-sm">
     <div class="card-body space-y-4">
       <div class="flex items-center justify-between gap-4 max-md:flex-col max-md:items-start">
@@ -56,10 +56,11 @@ import AlipayForm from "./forms/AlipayForm.vue";
 import AlipayFaceForm from "./forms/AlipayFaceForm.vue";
 import StripeForm from "./forms/StripeForm.vue";
 import HashpayForm from "./forms/HashpayForm.vue";
+import MotionPayForm from "./forms/MotionPayForm.vue";
 import type { PaymentProvider, PaymentConfigValue } from "../../../modules/payment/types";
 import { DEFAULT_EPAY_CHANNELS } from "../../../modules/payment/epay-channels";
 
-const formMap: Record<string, any> = { BEPUSDT: BEpusdtForm, EPAY: EpayForm, ALIPAY: AlipayForm, ALIPAY_FACE: AlipayFaceForm, STRIPE: StripeForm, HASHPAY: HashpayForm };
+const formMap: Record<string, any> = { BEPUSDT: BEpusdtForm, EPAY: EpayForm, ALIPAY: AlipayForm, ALIPAY_FACE: AlipayFaceForm, STRIPE: StripeForm, HASHPAY: HashpayForm, MOTIONPAY: MotionPayForm };
 
 const emit = defineEmits<{ saved: [value: typeof props.initialValue] }>();
 
@@ -84,6 +85,7 @@ const extraFieldsMap: Record<string, () => Record<string, any>> = {
   ALIPAY_FACE: () => ({ alipayAppId: props.initialValue?.alipayAppId ?? '', alipayPrivateKey: props.initialValue?.alipayPrivateKey ?? '', alipayPublicKey: props.initialValue?.alipayPublicKey ?? '' }),
   STRIPE: () => ({ stripeSecretKey: props.initialValue?.stripeSecretKey ?? '', stripeWebhookSecret: props.initialValue?.stripeWebhookSecret ?? '', stripeCurrency: props.initialValue?.stripeCurrency ?? 'cny' }),
   HASHPAY: () => ({ hashpayMerchantId: props.initialValue?.hashpayMerchantId ?? '', hashpayPrivateKey: props.initialValue?.hashpayPrivateKey ?? '', hashpayCurrency: props.initialValue?.hashpayCurrency ?? 'CNY' }),
+  MOTIONPAY: () => ({ pid: props.initialValue?.pid ?? '', key: props.initialValue?.key ?? '' }),
 };
 const extraFields = reactive((extraFieldsMap[props.provider] ?? extraFieldsMap.EPAY)());
 
