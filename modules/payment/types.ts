@@ -1,4 +1,5 @@
 import type { EpayChannel } from "./epay-channels";
+import type { MotionPayChannel } from "./motionpay-channels";
 
 export type PaymentProvider = "BEPUSDT" | "EPAY" | "ALIPAY" | "ALIPAY_FACE" | "STRIPE" | "FREE_PAY" | "HASHPAY" | "MOTIONPAY";
 
@@ -8,6 +9,7 @@ export interface PaymentMethodItem {
   enabled: boolean;
   baseUrl?: string;
   epayChannels?: EpayChannel[];
+  motionpayChannels?: MotionPayChannel[];
 }
 
 export interface PaymentConfigValue {
@@ -31,5 +33,5 @@ export interface PaymentConfigValue {
   hashpayMerchantId?: string;
   hashpayPrivateKey?: string;
   hashpayCurrency?: string;
+  motionpayChannels?: MotionPayChannel[];
 }
-

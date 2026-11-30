@@ -19,6 +19,7 @@ import { createMotionPayAdapter } from "./motionpay";
 import { deliverOrder } from "../delivery/service";
 import { findOrderRecord, updateOrderPayment } from "../order/repository";
 import { DEFAULT_EPAY_CHANNELS, normalizeEpayChannels, resolveEpayChannel } from "./epay-channels";
+import { DEFAULT_MOTIONPAY_CHANNELS, normalizeMotionPayChannels, resolveMotionPayChannel } from "./motionpay-channels";
 
 const defaultPaymentConfigs: Record<PaymentProvider, PaymentConfigValue> = {
   BEPUSDT: {
@@ -103,6 +104,7 @@ const defaultPaymentConfigs: Record<PaymentProvider, PaymentConfigValue> = {
     key: "",
     notifyUrl: "/api/payments/motionpay/notify",
     returnUrl: "/order/{orderNo}?token={token}",
+    motionpayChannels: [...DEFAULT_MOTIONPAY_CHANNELS],
   },
 };
 

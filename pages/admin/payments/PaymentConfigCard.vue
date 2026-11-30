@@ -59,6 +59,7 @@ import HashpayForm from "./forms/HashpayForm.vue";
 import MotionPayForm from "./forms/MotionPayForm.vue";
 import type { PaymentProvider, PaymentConfigValue } from "../../../modules/payment/types";
 import { DEFAULT_EPAY_CHANNELS } from "../../../modules/payment/epay-channels";
+import { DEFAULT_MOTIONPAY_CHANNELS } from "../../../modules/payment/motionpay-channels";
 
 const formMap: Record<string, any> = { BEPUSDT: BEpusdtForm, EPAY: EpayForm, ALIPAY: AlipayForm, ALIPAY_FACE: AlipayFaceForm, STRIPE: StripeForm, HASHPAY: HashpayForm, MOTIONPAY: MotionPayForm };
 
@@ -85,7 +86,7 @@ const extraFieldsMap: Record<string, () => Record<string, any>> = {
   ALIPAY_FACE: () => ({ alipayAppId: props.initialValue?.alipayAppId ?? '', alipayPrivateKey: props.initialValue?.alipayPrivateKey ?? '', alipayPublicKey: props.initialValue?.alipayPublicKey ?? '' }),
   STRIPE: () => ({ stripeSecretKey: props.initialValue?.stripeSecretKey ?? '', stripeWebhookSecret: props.initialValue?.stripeWebhookSecret ?? '', stripeCurrency: props.initialValue?.stripeCurrency ?? 'cny' }),
   HASHPAY: () => ({ hashpayMerchantId: props.initialValue?.hashpayMerchantId ?? '', hashpayPrivateKey: props.initialValue?.hashpayPrivateKey ?? '', hashpayCurrency: props.initialValue?.hashpayCurrency ?? 'CNY' }),
-  MOTIONPAY: () => ({ pid: props.initialValue?.pid ?? '', key: props.initialValue?.key ?? '' }),
+  MOTIONPAY: () => ({ pid: props.initialValue?.pid ?? '', key: props.initialValue?.key ?? '', motionpayChannels: props.initialValue?.motionpayChannels ?? [...DEFAULT_MOTIONPAY_CHANNELS] }),
 };
 const extraFields = reactive((extraFieldsMap[props.provider] ?? extraFieldsMap.EPAY)());
 
