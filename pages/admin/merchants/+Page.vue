@@ -376,6 +376,11 @@ function getGatewayUrl(): string {
   background: #f5f5f5;
 }
 
+.merchants-table th {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
 .merchants-table tbody tr:hover {
   background: #fafafa;
 }
