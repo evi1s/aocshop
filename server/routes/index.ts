@@ -6,6 +6,7 @@ import { registerAlipayRoutes } from "./payment-alipay";
 import { registerAlipayFaceRoutes } from "./payment-alipay-face";
 import { registerStripeRoutes } from "./payment-stripe";
 import { registerHashpayRoutes } from "./payment-hashpay";
+import { registerMotionPayRoutes } from "./payment-motionpay";
 import { registerRobotsRoutes } from "./robots";
 import { registerSitemapRoutes } from "./sitemap";
 import { registerMediaRoutes } from "./media";
@@ -23,6 +24,7 @@ export function registerApiRoutes(app: Hono) {
   registerAlipayFaceRoutes(app);
   registerStripeRoutes(app);
   registerHashpayRoutes(app);
+  registerMotionPayRoutes(app);
   registerRobotsRoutes(app);
   registerSitemapRoutes(app);
   registerMediaRoutes(app);
