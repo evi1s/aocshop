@@ -1,6 +1,6 @@
-/**
+﻿/**
  * 商户管理后台API
- * 仅供管理员使�?
+ * 仅供管理员使用
  */
 
 import { Hono } from 'hono'
@@ -14,12 +14,12 @@ interface Env {
 export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
   
   /**
-   * 获取所有商户列�?
+   * 获取所有商户列表
    * GET /api/admin/merchants
    */
   app.get('/api/admin/merchants', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验�?
+      // TODO: 添加管理员权限验证
       
       const merchants = await c.env.DB.merchant.findMany({
         include: {
@@ -39,12 +39,12 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
   })
   
   /**
-   * 创建新商�?
+   * 创建新商户
    * POST /api/admin/merchants
    */
   app.post('/api/admin/merchants', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验�?
+      // TODO: 添加管理员权限验证
       
       const { name, notifyUrl } = await c.req.json()
       
@@ -75,12 +75,12 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
   })
   
   /**
-   * 更新商户状�?
+   * 更新商户状态
    * PATCH /api/admin/merchants/:id
    */
   app.patch('/api/admin/merchants/:id', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验�?
+      // TODO: 添加管理员权限验证
       
       const id = c.req.param('id')
       const { status, name, notifyUrl } = await c.req.json()
@@ -109,7 +109,7 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
    */
   app.delete('/api/admin/merchants/:id', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验�?
+      // TODO: 添加管理员权限验证
       
       const id = c.req.param('id')
       
@@ -145,7 +145,7 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
    */
   app.get('/api/admin/merchants/:id/orders', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验�?
+      // TODO: 添加管理员权限验证
       
       const id = c.req.param('id')
       const page = parseInt(c.req.query('page') || '1')
@@ -184,7 +184,7 @@ export function registerMerchantAdminRoutes(app: Hono<{ Bindings: Env }>) {
    */
   app.get('/api/admin/merchants/:id/stats', async (c: Context) => {
     try {
-      // TODO: 添加管理员权限验�?
+      // TODO: 添加管理员权限验证
       
       const id = c.req.param('id')
       

@@ -1,5 +1,5 @@
-/**
- * MotionPay 支付适配�?
+﻿/**
+ * MotionPay 支付适配器
  * 适配 edgeKey 支付网关系统
  */
 
@@ -9,11 +9,11 @@ import { createHash } from 'node:crypto'
 export interface MotionPayConfig {
   pid: string        // 商户ID
   key: string        // 商户密钥
-  gateway: string    // 支付网关地址，默�?https://motionpay.net
+  gateway: string    // 支付网关地址，默认 https://motionpay.net
 }
 
 /**
- * 创建 MotionPay 适配�?
+ * 创建 MotionPay 适配器
  */
 export function createMotionPayAdapter(config: MotionPayConfig): PaymentProviderAdapter {
   const { pid, key, gateway = 'https://motionpay.net' } = config
@@ -63,7 +63,7 @@ export function createMotionPayAdapter(config: MotionPayConfig): PaymentProvider
 
       // 验证商户ID
       if (notifyPid !== pid) {
-        throw new Error('商户ID不匹�?)
+        throw new Error('商户ID不匹配')
       }
 
       // 验证签名
@@ -76,9 +76,9 @@ export function createMotionPayAdapter(config: MotionPayConfig): PaymentProvider
         throw new Error('签名验证失败')
       }
 
-      // 验证支付状�?
+      // 验证支付状态
       if (trade_status !== 'TRADE_SUCCESS') {
-        throw new Error(`支付状态异�? ${trade_status}`)
+        throw new Error(`支付状态异常: ${trade_status}`)
       }
 
       return {
@@ -93,9 +93,9 @@ export function createMotionPayAdapter(config: MotionPayConfig): PaymentProvider
 
 /**
  * 生成MD5签名
- * 算法�?
- * 1. 参数按ASCII码排�?
- * 2. 拼接�?a=b&c=d&e=f 格式
+ * 算法：
+ * 1. 参数按ASCII码排序
+ * 2. 拼接成 a=b&c=d&e=f 格式
  * 3. 末尾追加商户密钥
  * 4. MD5加密，转小写
  */
@@ -108,10 +108,10 @@ function generateSign(params: Record<string, string>, key: string): string {
     }
   }
 
-  // 按ASCII码排�?
+  // 按ASCII码排序
   const sortedKeys = Object.keys(filteredParams).sort()
   
-  // 拼接字符�?
+  // 拼接字符串
   const signString = sortedKeys
     .map(k => `${k}=${filteredParams[k]}`)
     .join('&') + key
@@ -121,7 +121,7 @@ function generateSign(params: Record<string, string>, key: string): string {
 }
 
 /**
- * 构建URL查询字符�?
+ * 构建URL查询字符串
  */
 function buildQueryString(params: Record<string, string>): string {
   return Object.entries(params)

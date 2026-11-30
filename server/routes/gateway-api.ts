@@ -1,13 +1,13 @@
-/**
+﻿/**
  * 外部商户支付网关API
- * 提供给A网站等外部商户调�?
+ * 提供给A网站等外部商户调用
  */
 
 import { Hono } from 'hono'
 import type { Context } from 'hono'
 import { createHash, randomBytes } from 'node:crypto'
 
-// 类型定义（实际使用时需要导入Prisma类型�?
+// 类型定义（实际使用时需要导入Prisma类型）
 interface DB {
   merchant: any
   externalOrder: any
@@ -77,7 +77,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
             error: 'Order already paid'
           }, 400)
         }
-        // 如果订单未支付且未过期，返回原支付链�?
+        // 如果订单未支付且未过期，返回原支付链接
         if (existingOrder.status === 'pending' && new Date(existingOrder.expiredAt) > new Date()) {
           const token = await generatePaymentToken(c.env.DB, existingOrder.gatewayOrderNo)
           const baseUrl = new URL(c.req.url).origin
@@ -90,7 +90,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
         }
       }
       
-      // 4. 生成网关订单�?
+      // 4. 生成网关订单号
       const gatewayOrderNo = generateOrderNo()
       
       // 5. 获取MotionPay配置
@@ -190,7 +190,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
         return c.json({ success: false, error: 'Token expired' }, 400)
       }
       
-      // 标记token已使�?
+      // 标记token已使用
       await c.env.DB.paymentToken.update({
         where: { id: paymentToken.id },
         data: { used: true }
@@ -209,7 +209,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
   })
   
   /**
-   * 查询订单状�?
+   * 查询订单状态
    * POST /api/gateway/query
    */
   app.post('/api/gateway/query', async (c: Context) => {
@@ -287,7 +287,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
         return c.text('fail')
       }
       
-      // 验证支付状�?
+      // 验证支付状态
       if (params.trade_status !== 'TRADE_SUCCESS') {
         console.log('MotionPay notify: payment not success', params.trade_status)
         return c.text('success') // 仍返回success，避免重复通知
@@ -315,7 +315,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
         return c.text('fail')
       }
       
-      // 更新订单状�?
+      // 更新订单状态
       await c.env.DB.externalOrder.update({
         where: { id: order.id },
         data: {
@@ -325,7 +325,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
         }
       })
       
-      // 异步通知商户（不阻塞响应�?
+      // 异步通知商户（不阻塞响应）
       c.executionCtx.waitUntil(notifyMerchant(order, params, c.env.DB))
       
       return c.text('success')
@@ -345,7 +345,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
       const gatewayOrderNo = c.req.query('order')
       
       if (!gatewayOrderNo) {
-        return c.html('<h1>订单号缺�?/h1>')
+        return c.html('<h1>订单号缺失</h1>')
       }
       
       const order = await c.env.DB.externalOrder.findUnique({
@@ -353,7 +353,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
       })
       
       if (!order) {
-        return c.html('<h1>订单不存�?/h1>')
+        return c.html('<h1>订单不存在</h1>')
       }
       
       // 重定向到商户的return_url
@@ -371,7 +371,7 @@ export function registerGatewayApiRoutes(app: Hono<{ Bindings: Env }>) {
 }
 
 /**
- * 生成订单�?
+ * 生成订单号
  */
 function generateOrderNo(): string {
   const timestamp = Date.now()
@@ -406,7 +406,7 @@ async function generatePaymentToken(
  * 生成MotionPay签名
  */
 function generateMotionPaySign(params: Record<string, any>, key: string): string {
-  // 过滤空�?
+  // 过滤空值
   const filteredParams: Record<string, string> = {}
   for (const [k, v] of Object.entries(params)) {
     if (v && v !== '' && v !== '0' && k !== 'sign' && k !== 'sign_type') {
@@ -414,10 +414,10 @@ function generateMotionPaySign(params: Record<string, any>, key: string): string
     }
   }
   
-  // 按ASCII码排�?
+  // 按ASCII码排序
   const sortedKeys = Object.keys(filteredParams).sort()
   
-  // 拼接字符�?
+  // 拼接字符串
   const signString = sortedKeys
     .map(k => `${k}=${filteredParams[k]}`)
     .join('&') + key
@@ -427,7 +427,7 @@ function generateMotionPaySign(params: Record<string, any>, key: string): string
 }
 
 /**
- * 构建查询字符�?
+ * 构建查询字符串
  */
 function buildQueryString(params: Record<string, any>): string {
   return Object.entries(params)
@@ -481,7 +481,7 @@ async function notifyMerchant(order: any, paymentData: any, db: DB) {
       
       const responseText = await response.text()
       
-      // 更新通知状�?
+      // 更新通知状态
       await db.externalOrder.update({
         where: { id: order.id },
         data: {
@@ -514,10 +514,10 @@ async function notifyMerchant(order: any, paymentData: any, db: DB) {
  * 生成商户签名
  */
 function generateMerchantSignature(params: Record<string, any>, apiSecret: string): string {
-  // 按ASCII码排�?
+  // 按ASCII码排序
   const sortedKeys = Object.keys(params).sort()
   
-  // 拼接字符�?
+  // 拼接字符串
   const signString = sortedKeys
     .map(k => `${k}=${params[k]}`)
     .join('&') + apiSecret
