@@ -397,3 +397,65 @@ model Media {
   @@index([uploadedAt])
   @@index([path])
 }
+
+
+// ==================== 外部商户支付网关 ====================
+// 由 EdgeKey-MotionPay 集成添加
+// 添加日期：2024-12-01
+
+// 外部商户表
+model Merchant {
+  id          String   @id @default(cuid())
+  name        String
+  apiKey      String   @unique
+  apiSecret   String
+  notifyUrl   String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  orders      ExternalOrder[]
+  
+  @@index([apiKey])
+}
+
+// 外部订单表
+model ExternalOrder {
+  id              String   @id @default(cuid())
+  merchantId      String
+  merchantOrderNo String
+  gatewayOrderNo  String   @unique
+  amount          Float
+  productName     String
+  status          String   @default("pending")
+  paymentChannel  String?
+  paymentOrderNo  String?
+  notifyUrl       String
+  returnUrl       String
+  clientIp        String?
+  notifyStatus    String   @default("pending")
+  notifyCount     Int      @default(0)
+  lastNotifyAt    DateTime?
+  createdAt       DateTime @default(now())
+  paidAt          DateTime?
+  expiredAt       DateTime?
+  
+  merchant        Merchant @relation(fields: [merchantId], references: [id])
+  
+  @@index([merchantId, merchantOrderNo])
+  @@index([gatewayOrderNo])
+  @@index([status, createdAt])
+}
+
+// 支付Token表
+model PaymentToken {
+  id              String   @id @default(cuid())
+  token           String   @unique
+  gatewayOrderNo  String
+  paymentUrl      String   @db.Text
+  expireAt        DateTime
+  used            Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  
+  @@index([token, expireAt])
+}
